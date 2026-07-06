@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nkmath</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>nkmath</h1>
+        <p>Convert between spherical and cartesian position/velocity vectors.</p>
+      </header>
+      <main>
+        <section id="panel">
+          <div id="mode-tabs" role="tablist">
+            <button type="button" class="tab" data-mode="spherical" role="tab" aria-selected="true">
+              Spherical → Cartesian
+            </button>
+            <button type="button" class="tab" data-mode="cartesian" role="tab" aria-selected="false">
+              Cartesian → Spherical
+            </button>
+          </div>
+
+          <form id="spherical-form" class="vector-form" data-mode="spherical">
+            <fieldset>
+              <legend>Coordinates</legend>
+              <label>radius <input name="radius" type="number" step="any" value="10" /></label>
+              <label>theta (deg) <input name="theta" type="number" step="any" value="45" /></label>
+              <label>phi (deg) <input name="phi" type="number" step="any" value="30" /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Rates of change</legend>
+              <label>radius (?/s) <input name="dradius" type="number" step="any" value="0" /></label>
+              <label>theta (deg/s) <input name="dtheta" type="number" step="any" value="0" /></label>
+              <label>phi (deg/s) <input name="dphi" type="number" step="any" value="0" /></label>
+            </fieldset>
+            <button type="submit">Convert</button>
+          </form>
+
+          <form id="cartesian-form" class="vector-form" data-mode="cartesian" style="display: none">
+            <fieldset>
+              <legend>Position</legend>
+              <label>px <input name="px" type="number" step="any" value="7.07" /></label>
+              <label>py <input name="py" type="number" step="any" value="7.07" /></label>
+              <label>pz <input name="pz" type="number" step="any" value="5" /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Velocity</legend>
+              <label>vx <input name="vx" type="number" step="any" value="0" /></label>
+              <label>vy <input name="vy" type="number" step="any" value="0" /></label>
+              <label>vz <input name="vz" type="number" step="any" value="0" /></label>
+            </fieldset>
+            <button type="submit">Convert</button>
+          </form>
+
+          <dl id="result" class="result" hidden></dl>
+        </section>
+
+        <section id="viz">
+          <div id="scene-container"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
